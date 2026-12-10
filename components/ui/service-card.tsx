@@ -18,6 +18,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { buildUrl } from '@/lib/api/apiClient';
+import { rememberSpotifyReturnPath } from '@/lib/spotify-link';
 import { authorized } from '@/lib/api/apiClient';
 import type { SpotifyAccount } from '@/lib/api/types';
 import {Badge} from "lucide-react";
@@ -167,7 +168,7 @@ export function ServiceCard({
                                 ) : (
                                     isSpotify ? (
                                         <Button asChild size="sm" variant="outline" className="w-full">
-                                            <a href={spotifyAuthUrl}>Connect</a>
+                                            <a href={spotifyAuthUrl} onClick={rememberSpotifyReturnPath}>Connect</a>
                                         </Button>
                                     ) : (
                                         <Button variant="outline" size="sm" disabled className="w-full">

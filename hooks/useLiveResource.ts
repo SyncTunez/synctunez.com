@@ -148,7 +148,7 @@ export function useLiveResource<T = any>({
   }, [fetchUrl, onFail, shouldProcess, componentName, userId]);
 
   // Construct SSE URL only when eventName is provided
-  const eventUrl = shouldProcess && eventName ? `http://localhost:8080/events/${eventName}` : '';
+  const eventUrl = shouldProcess && eventName ? `http://127.0.0.1:8080/events/${eventName}` : '';
 
   useSSE<any>(
     eventUrl,

@@ -173,7 +173,7 @@ export function Step3ChoosePlaylist({ onNext }: Step3ChoosePlaylistProps) {
       >
         <div className="space-y-4">
           {/* Playlist Selection Area */}
-          <div className="bg-card/80 rounded-lg border border-muted-foreground/20 w-full max-w-[560px] mx-auto">
+          <div className="bg-muted/50 rounded-lg border border-border w-full max-w-[560px] mx-auto">
             <ScrollArea className="h-[320px] w-full rounded-md">
               {renderContent()}
             </ScrollArea>
@@ -185,7 +185,7 @@ export function Step3ChoosePlaylist({ onNext }: Step3ChoosePlaylistProps) {
               onClick={handleImport}
               size="lg"
               disabled={!selectedPlaylist || isImporting}
-              className="bg-card/80 hover:bg-card text-foreground border border-muted-foreground/20 hover:border-muted-foreground/40 px-6 sm:px-8 py-6 h-auto text-base sm:text-lg font-medium shadow-lg hover:shadow-xl transition-all duration-200 w-48"
+              className="h-12 px-8 text-base w-48"
             >
               {isImporting ? (
                 <span className="flex items-center justify-center w-full">

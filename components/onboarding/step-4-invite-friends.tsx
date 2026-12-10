@@ -77,8 +77,8 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
   };
 
   const FriendIcon = () => (
-    <div className="w-20 h-20 bg-gradient-to-r from-[#0f766e] to-[#14b8a6] rounded-full flex items-center justify-center shadow-lg">
-      <IconUserPlus className="w-10 h-10 text-white" />
+    <div className="w-full h-full bg-primary rounded-full flex items-center justify-center">
+      <IconUserPlus className="w-9 h-9 text-primary-foreground" />
     </div>
   );
 
@@ -100,13 +100,13 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
                 placeholder="friend@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 h-12 text-base bg-card/80 border-muted-foreground/20 text-foreground placeholder:text-muted-foreground"
+                className="flex-1 h-12 text-base bg-background border-border text-foreground placeholder:text-muted-foreground"
               />
               <Button
                 onClick={handleSendInvite}
                 variant="outline"
                 size="lg"
-                className="px-8 h-12 bg-card/80 border-muted-foreground/20 text-foreground hover:bg-card hover:border-muted-foreground/40"
+                className="px-8 h-12 bg-background border-border text-foreground hover:bg-accent"
               >
                 <IconMail className="w-5 h-5 mr-2" />
                 Send
@@ -115,7 +115,7 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
           </div>
 
           {inviteSent && (
-            <div className="bg-card/80 rounded-lg p-4 border border-muted-foreground/20">
+            <div className="bg-muted/50 rounded-lg p-4 border border-border">
               <div className="flex items-center space-x-3">
                 <IconCheck className="w-5 h-5 text-primary" />
                 <div>
@@ -133,13 +133,13 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
               <Input
                 value={shareUrl}
                 readOnly
-                className="flex-1 bg-card/80 h-12 text-base border-muted-foreground/20 text-foreground"
+                className="flex-1 bg-background h-12 text-base border-border text-foreground"
               />
               <Button
                 onClick={handleCopyLink}
                 variant="outline"
                 size="lg"
-                className="px-6 h-12 bg-card/80 border-muted-foreground/20 text-foreground hover:bg-card hover:border-muted-foreground/40"
+                className="px-6 h-12 bg-background border-border text-foreground hover:bg-accent"
               >
                 {copied ? <IconCheck className="w-5 h-5" /> : <IconCopy className="w-5 h-5" />}
               </Button>
@@ -175,7 +175,7 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
                 onClick={handleShareQRCode}
                 variant="outline"
                 size="lg"
-                className="h-12 bg-card/80 border-muted-foreground/20 text-foreground hover:bg-card hover:border-muted-foreground/40 hover:text-black dark:hover:text-foreground"
+                className="h-12 bg-background border-border text-foreground hover:bg-accent"
               >
                 <IconQrcode className="w-5 h-5 md:mr-2" />
                 <span className="hidden md:inline">QR Code</span>
@@ -193,15 +193,7 @@ export function Step4InviteFriends({ onComplete }: Step4InviteFriendsProps) {
             <Button
               onClick={handleFinish}
               size="lg"
-              className="relative text-lg px-8 py-6 h-auto bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#14b8a6] hover:from-[#0d9488] hover:via-[#14b8a6] hover:to-[#0f766e] text-white hover:text-white border-0 shadow-lg hover:shadow-xl hover:shadow-[#134e4a]/25 hover:scale-[1.02] transition-all duration-200 font-semibold overflow-hidden
-                [background-size:200%_200%]
-                animate-[gradientMove_3s_ease-in-out_infinite]
-                before:absolute before:inset-0
-                before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0
-                before:translate-x-[-200%]
-                before:animate-[shimmer_2s_ease-in-out_infinite]
-                before:skew-x-[-20deg]
-                before:w-[75%]"
+              className="text-base px-8 py-6 h-auto font-semibold shadow-sm"
             >
               <span className="relative flex items-center">
                 <span>🎧</span>

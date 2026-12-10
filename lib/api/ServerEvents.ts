@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 export async function useServerEvents<T = any>(url: string, eventName: string, shema: z.ZodSchema<T>, onEvent: (data: T) => void) {
 
-    const eventSource = new EventSourcePolyfill('http://localhost:8080/events/'+eventName, {
+    const eventSource = new EventSourcePolyfill('http://127.0.0.1:8080/events/'+eventName, {
         withCredentials: true
     });
 

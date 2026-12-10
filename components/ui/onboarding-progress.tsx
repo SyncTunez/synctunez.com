@@ -13,67 +13,63 @@ interface OnboardingProgressProps {
   }[];
 }
 
-export function OnboardingProgress({ currentStep, totalSteps, steps }: OnboardingProgressProps) {
+export function OnboardingProgress({ currentStep, steps }: OnboardingProgressProps) {
   return (
-    <Card className="w-full bg-muted shadow-lg border border-muted-foreground/10 !py-2">
-      <CardContent className="flex items-center !px-4 sm:!px-8">
-        {steps.map((step, index) => {
-          const stepNumber = index + 1;
-          const isCompleted = stepNumber < currentStep;
-          const isCurrent = stepNumber === currentStep;
-          
-          return (
-            <div key={stepNumber} className="flex-1 flex items-center justify-center relative">
-              <div className={cn(
-                "flex flex-col items-center relative",
-                "w-full"
-              )}>
-                <div className="relative w-full flex justify-center">
-                  {/* Step circle */}
-                  <div
+    <Card className="w-full bg-card shadow-sm !py-4">
+      <CardContent className="!px-4 sm:!px-8">
+        <ol className="flex items-start">
+          {steps.map((step, index) => {
+            const stepNumber = index + 1;
+            const isCompleted = stepNumber < currentStep;
+            const isCurrent = stepNumber === currentStep;
+            const isLast = index === steps.length - 1;
+
+            return (
+              <li
+                key={stepNumber}
+                className="flex-1 relative flex flex-col items-center"
+                aria-current={isCurrent ? "step" : undefined}
+              >
+                {/* Connector to the next step, centred between the two circles */}
+                {!isLast && (
+                  <ChevronRight
+                    aria-hidden
+                    strokeWidth={1.75}
                     className={cn(
-                      "w-10 h-10 sm:w-14 sm:h-14 rounded-full flex items-center justify-center border-2 transition-all duration-300 relative z-10 overflow-hidden",
-                      isCompleted && "bg-gradient-to-r from-[#0f766e] to-[#14b8a6] border-[#0f766e] text-white shadow-lg",
-                      isCurrent && "bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#14b8a6] border-[#0f766e] text-white shadow-md [background-size:200%_200%] animate-[gradientMove_3s_ease-in-out_infinite]",
-                      !isCompleted && !isCurrent && "border-[#0f766e] bg-[#0f766e]/10 text-[#0f766e]"
+                      "absolute top-[18px] sm:top-[22px] left-full -translate-x-1/2 -translate-y-1/2 w-4 h-4 sm:w-5 sm:h-5 transition-colors duration-300",
+                      isCompleted ? "text-primary" : "text-muted-foreground/40"
                     )}
-                  >
+                  />
+                )}
 
-                    {isCompleted ? (
-                      <Check className="w-5 h-5 sm:w-7 sm:h-7 relative z-10" />
-                    ) : (
-                      <span className="text-sm sm:text-base font-semibold relative z-10">{stepNumber}</span>
-                    )}
-                  </div>
-
-                  {/* Arrow connector */}
-                  {index < steps.length - 1 && (
-                    <div className="absolute w-full left-1/2 top-1/2 -translate-y-1/2 flex items-center justify-center z-0">
-                      <div className="flex -ml-1">
-                        <ChevronRight className={cn(
-                          "w-6 h-6 sm:w-10 sm:h-10 transition-all duration-300 text-[#0f766e]"
-                        )} strokeWidth={1.5} />
-                        <ChevronRight className={cn(
-                          "w-6 h-6 sm:w-10 sm:h-10 transition-all duration-300 text-[#0f766e] -ml-4 sm:-ml-6"
-                        )} strokeWidth={1.5} />
-                      </div>
-                    </div>
+                <div
+                  className={cn(
+                    "w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center border transition-all duration-300",
+                    isCompleted && "bg-primary border-primary text-primary-foreground",
+                    isCurrent && "bg-primary border-primary text-primary-foreground ring-4 ring-primary/15",
+                    !isCompleted && !isCurrent && "bg-background border-border text-muted-foreground"
+                  )}
+                >
+                  {isCompleted ? (
+                    <Check className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2.5} />
+                  ) : (
+                    <span className="text-sm font-semibold tabular-nums">{stepNumber}</span>
                   )}
                 </div>
-                
-                {/* Step info */}
-                <div className="mt-2 text-center">
-                  <p className={cn(
-                    "text-xs sm:text-base font-medium text-[#0f766e] transition-colors duration-300",
-                  )}>
-                    {step.title}
-                  </p>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+
+                <p
+                  className={cn(
+                    "mt-2 text-xs sm:text-sm font-medium transition-colors duration-300",
+                    isCurrent || isCompleted ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  {step.title}
+                </p>
+              </li>
+            );
+          })}
+        </ol>
       </CardContent>
     </Card>
   );
-} 
+}

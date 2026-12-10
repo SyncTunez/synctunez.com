@@ -8,6 +8,7 @@ import { Step2SpotifyConnect } from "@/components/onboarding/step-2-spotify-conn
 import { Step3ChoosePlaylist } from "@/components/onboarding/step-3-choose-playlist";
 import { Step4InviteFriends } from "@/components/onboarding/step-4-invite-friends";
 import { useRouter } from "next/navigation";
+import { useSpotifyLinkResult } from "@/lib/spotify-link";
 
 const ONBOARDING_STEPS = [
   {
@@ -31,6 +32,7 @@ const ONBOARDING_STEPS = [
 export function OnboardingContent() {
   const userContext = useContext(UserContext) as UserContextType | null;
   const router = useRouter();
+  useSpotifyLinkResult();
   const [currentStep, setCurrentStep] = useState(() => {
     // Calculate initial step based on user state
     if (!userContext?.userAccount) return 1;
@@ -74,12 +76,11 @@ export function OnboardingContent() {
     }
   };
 
-  console.log("currentStep", currentStep);
   return (
-    <div className="bg-[#134e4a]/5 flex flex-col min-h-screen w-full">
+    <div className="bg-background flex flex-col min-h-screen w-full">
       {/* Progress indicator */}
       <div className="w-full py-6 flex-none">
-        <div className="w-full max-w-6xl mx-auto px-4">
+        <div className="w-full max-w-4xl mx-auto px-4">
           <OnboardingProgress
             currentStep={currentStep}
             totalSteps={ONBOARDING_STEPS.length}
@@ -90,7 +91,7 @@ export function OnboardingContent() {
 
       {/* Main content */}
       <div className="flex-1 flex w-full min-h-0">
-        <div className="w-full max-w-6xl mx-auto px-4 flex items-center justify-center">
+        <div className="w-full max-w-4xl mx-auto px-4 flex items-center justify-center">
           {renderStep()}
         </div>
       </div>

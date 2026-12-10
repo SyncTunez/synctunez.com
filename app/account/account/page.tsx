@@ -18,8 +18,10 @@ import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { FriendsCardSkeleton } from '@/components/ui/friends-card';
 import FriendsCard from '@/components/ui/friends-card';
+import { useSpotifyLinkResult } from "@/lib/spotify-link";
 
 export default function AccountPage() {
+    useSpotifyLinkResult();
     const userContext = React.useContext(UserContext) as UserContextType | null;
     const userAccount = userContext?.userAccount;
     
