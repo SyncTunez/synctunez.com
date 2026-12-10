@@ -12,8 +12,8 @@ import Script from 'next/script';
 import ClientLayoutWrapper from '@/components/layout/ClientLayoutWrapper';
 
 const META_THEME_COLORS = {
-    light: '#ffffff',
-    dark: '#09090b'
+    light: '#fafbfc',
+    dark: '#1b1e25'
 };
 
 export const metadata: Metadata = {
@@ -95,7 +95,9 @@ export default async function RootLayout({
             <html lang='en' suppressHydrationWarning>
             <head>
                 <link rel="manifest" href="/manifest.json" />
-                <link rel="icon" href="/favicon.ico" />
+                <link rel="icon" href="/favicon.ico" sizes="48x48" />
+                <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+                <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
                 <script
                     dangerouslySetInnerHTML={{
                         __html: `

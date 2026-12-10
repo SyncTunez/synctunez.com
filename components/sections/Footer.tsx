@@ -1,39 +1,28 @@
-'use client';
+const links = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Contact", href: "/contact" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-background border-t border-border/50 h-[120px] flex items-center">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-          {/* Left Section - Company Info */}
-          <div className="flex flex-col items-start">
-            <h3 className="text-lg font-bold text-foreground">SyncTunez</h3>
-            <p className="text-sm text-muted-foreground">© 2025 SyncTunez. All rights reserved.</p>
-          </div>
-          
-          {/* Right Section - Navigation Links */}
-          <div className="flex items-center gap-6">
-            <a 
-              href="/privacy" 
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+    <footer>
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <p className="text-muted-foreground">
+          <span className="font-semibold text-foreground">SyncTunez</span> © {new Date().getFullYear()}
+        </p>
+        <nav className="flex gap-6">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              Privacy
+              {link.label}
             </a>
-            <a 
-              href="/terms" 
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Terms
-            </a>
-            <a 
-              href="/contact" 
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Contact
-            </a>
-          </div>
-        </div>
+          ))}
+        </nav>
       </div>
     </footer>
   );
-} 
+}

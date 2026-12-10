@@ -1,11 +1,11 @@
 import {
-    Geist_Mono,
-    Inter
+    Geist,
+    Geist_Mono
 } from 'next/font/google';
 
 import { cn } from '@/lib/utils';
 
-const fontSans = Inter({
+const fontSans = Geist({
     subsets: ['latin'],
     variable: '--font-sans',
     display: 'swap'

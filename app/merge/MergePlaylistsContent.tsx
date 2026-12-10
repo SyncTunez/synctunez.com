@@ -237,7 +237,7 @@ export default function MergePlaylistsContent() {
                 {/* Save Playlist Button */}
                 <div className="pt-1">
                   <Button 
-                    className="w-[60%] bg-teal-600 hover:bg-teal-700 hover:text-white text-white border-0" 
+                    className="w-[60%] border-0" 
                     size="sm"
                     disabled={combinedTracks.length === 0}
                     onClick={async () => {

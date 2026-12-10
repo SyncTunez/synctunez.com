@@ -1,232 +1,185 @@
-'use client';
-
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Music, Users, Heart, Sparkles } from "lucide-react";
-import dynamic from 'next/dynamic';
-import { LearnMoreButton } from "@/components/ui/learn-more-button";
-import { useInView } from "@/hooks/useInView";
+import { cardClass } from "@/components/sections/SectionHeading";
+import { cn } from "@/lib/utils";
 
-const GenreChart = dynamic(() => import('@/components/ui/genre-chart'), { ssr: false });
+type Track = { title: string; artist: string; shared?: boolean };
+
+const jack: Track[] = [
+  { title: "Miss Me Too", artist: "Griff", shared: true },
+  { title: "Motion Sickness", artist: "Phoebe Bridgers" },
+  { title: "Betty", artist: "Taylor Swift", shared: true },
+  { title: "Islands in the Stream", artist: "Dolly Parton", shared: true },
+  { title: "Kyoto", artist: "Phoebe Bridgers" },
+  { title: "Girlfriend", artist: "Hemlocke Springs", shared: true },
+  { title: "Chaise Longue", artist: "Wet Leg", shared: true },
+];
+
+const talisha: Track[] = [
+  { title: "Betty", artist: "Taylor Swift", shared: true },
+  { title: "Dreams", artist: "Fleetwood Mac" },
+  { title: "Chaise Longue", artist: "Wet Leg", shared: true },
+  { title: "Miss Me Too", artist: "Griff", shared: true },
+  { title: "Pink Pony Club", artist: "Chappell Roan" },
+  { title: "Girlfriend", artist: "Hemlocke Springs", shared: true },
+  { title: "Islands in the Stream", artist: "Dolly Parton", shared: true },
+];
+
+const synced = [
+  { title: "Miss Me Too", artist: "Griff", duration: "3:24" },
+  { title: "Betty", artist: "Taylor Swift", duration: "4:54" },
+  { title: "Islands in the Stream", artist: "Dolly Parton", duration: "4:09" },
+  { title: "Girlfriend", artist: "Hemlocke Springs", duration: "2:51" },
+  { title: "Chaise Longue", artist: "Wet Leg", duration: "3:16" },
+];
+
+function ColumnLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{children}</p>
+  );
+}
+
+function Library({
+  owner,
+  initial,
+  tracks,
+  avatarClass,
+}: {
+  owner: string;
+  initial: string;
+  tracks: Track[];
+  avatarClass: string;
+}) {
+  return (
+    <div className="hidden p-6 lg:block">
+      <div className="flex items-center gap-2.5">
+        <span
+          className={cn(
+            "flex size-6 items-center justify-center rounded-full text-[11px] font-semibold",
+            avatarClass
+          )}
+        >
+          {initial}
+        </span>
+        <ColumnLabel>{owner}&apos;s library</ColumnLabel>
+      </div>
+      <ul className="mt-5 space-y-3">
+        {tracks.map((t) => (
+          <li key={t.title} className="flex items-center gap-2.5 text-sm">
+            {t.shared ? (
+              <Check className="size-4 shrink-0 text-primary" strokeWidth={2.5} aria-label="In both libraries" />
+            ) : (
+              <span className="size-4 shrink-0" aria-hidden />
+            )}
+            <span className={cn("min-w-0 truncate", !t.shared && "text-muted-foreground/60")}>
+              <span className={t.shared ? "font-medium" : ""}>{t.title}</span>
+              <span className={t.shared ? "text-muted-foreground" : ""}> · {t.artist}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function FlowArrow({ className }: { className: string }) {
+  return (
+    <span
+      className={cn(
+        "absolute top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card shadow-sm lg:flex",
+        className
+      )}
+      aria-hidden
+    >
+      <ArrowRight className="size-4 text-muted-foreground" />
+    </span>
+  );
+}
 
 export function HeroSection() {
-  // Add hooks for playlist items
-  const playlistItem1 = useInView<HTMLDivElement>();
-  const playlistItem2 = useInView<HTMLDivElement>();
-  const playlistItem3 = useInView<HTMLDivElement>();
-  const playlistItem4 = useInView<HTMLDivElement>();
-  const playlistItem5 = useInView<HTMLDivElement>();
-  const matchScore = useInView<HTMLDivElement>();
-  const genreChart = useInView<HTMLDivElement>();
-  const matchBadge = useInView<HTMLDivElement>();
-
   return (
-    <section id="hero" className="relative bg-gradient-to-b from-[#134e4a]/25 via-[#134e4a]/10 to-[#134e4a]/5">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 xl:px-16 max-w-[1400px]">
-        <div className="grid xl:grid-cols-2 gap-8 xl:gap-16 xl:gap-24 xl:items-center xl:min-h-screen">
-          {/* Left Content */}
-          <div className="text-left py-8 xl:pr-8 xl:min-h-screen xl:flex xl:flex-col xl:justify-center">
-            {/* Hero Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-8 pt-12 xl:pt-0">
-              Stop Skipping, <br />
-              <span className="inline-block bg-gradient-to-r from-[#0f766e] via-[#2dd4bf] to-[#14b8a6] text-transparent bg-clip-text transform rotate-[0.1deg] [text-shadow:_1px_1px_0_rgb(13_148_136/_30%),_0_1px_8px_rgb(15_118_110_/_15%)] pb-1">
-                Start Syncing
-              </span>
-            </h1>
-            
-            {/* Hero Description */}
-            <div className="mb-16 max-w-xl">
-              <p className="text-xl font-bold text-foreground mb-3 leading-relaxed">
-                Create Your Perfect Playlist
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                Compare playlists with friends and create a collaborative mix of all your shared favorites
-              </p>
-            </div>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-5 pb-8">
-              <Button 
-                asChild
-                size="lg" 
-                className="relative text-lg px-8 py-6 h-auto bg-gradient-to-r from-[#0f766e] via-[#0d9488] to-[#14b8a6] hover:from-[#0d9488] hover:via-[#14b8a6] hover:to-[#0f766e] text-white hover:text-white border-0 shadow-lg hover:shadow-xl hover:shadow-[#134e4a]/25 hover:scale-105 transition-transform duration-200 font-semibold overflow-hidden
-                  [background-size:200%_200%]
-                  animate-[gradientMove_3s_ease-in-out_infinite]
-                  before:absolute before:inset-0
-                  before:bg-gradient-to-r before:from-white/0 before:via-white/25 before:to-white/0
-                  before:translate-x-[-200%]
-                  before:animate-[shimmer_2s_ease-in-out_infinite]
-                  before:skew-x-[-20deg]
-                  before:w-[75%]"
-              >
-                <a href="/onboarding">
-                <span className="relative flex items-center">
-                
-                    <span className="ml-2">Import Your First Playlist</span>
-                </span>
-                </a>
-              </Button>
-              <LearnMoreButton />
-            </div>
-          </div>
-
-          {/* Right Image */}
-          <div className="relative flex justify-center xl:order-2 xl:pl-4 xl:pl-8 pb-24 xl:pb-0">
-            <div className="w-full max-w-[320px] sm:max-w-[400px] md:max-w-[480px] lg:max-w-[600px] xl:w-full xl:max-w-none">
-              {/* Main Demo Image */}
-              <div className="bg-card rounded-2xl p-4 sm:p-6 lg:p-8 shadow-2xl relative">
-                {/* Star icon in top right */}
-                <div className="absolute -top-8 -right-8 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-xl hidden lg:flex" aria-label="Sparkles decoration">
-                  <Sparkles className="h-8 w-8 text-primary-foreground" />
-                </div>
-                {/* Heart icon in bottom left */}
-                <div className="absolute -bottom-8 -left-8 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-xl hidden lg:flex" aria-label="Heart decoration">
-                  <Heart className="h-8 w-8 text-primary-foreground" />
-                </div>
-                <div className="space-y-6">
-                  {/* Mock App Interface */}
-                  <div className="bg-muted rounded-lg p-4 pb-6 shadow-lg">
-                    <div className="flex items-center gap-3 mb-4">
-                                      <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center" aria-label="Users icon">
-                  <Users className="h-5 w-5 text-primary-foreground" />
-                </div>
-                      <div>
-                        <h3 className="font-semibold text-foreground">Playlist Match</h3>
-                        <p className="text-sm text-muted-foreground">Jack & Talisha</p>
-                      </div>
-                    </div>
-                    
-                    {/* Mock playlist items */}
-                    <div className="space-y-1">
-                      <div 
-                        ref={playlistItem1.ref}
-                        className={`transition-all duration-500 ${
-                          playlistItem1.isInView ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 p-2.5 bg-card/80 rounded-md">
-                          <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center">
-                            <Music className="h-4 w-4 text-primary" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">Miss Me Too</p>
-                            <p className="text-xs text-muted-foreground">Griff</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div 
-                        ref={playlistItem2.ref}
-                        className={`transition-all duration-500 delay-[200ms] ${
-                          playlistItem2.isInView ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 p-2.5 bg-card/80 rounded-md">
-                          <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center">
-                            <Music className="h-4 w-4 text-primary" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">Betty</p>
-                            <p className="text-xs text-muted-foreground">Taylor Swift</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div 
-                        ref={playlistItem3.ref}
-                        className={`transition-all duration-500 delay-[400ms] ${
-                          playlistItem3.isInView ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 p-2.5 bg-card/80 rounded-md">
-                          <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center">
-                            <Music className="h-4 w-4 text-primary" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">Islands in the Stream</p>
-                            <p className="text-xs text-muted-foreground">Dolly Parton</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div 
-                        ref={playlistItem4.ref}
-                        className={`transition-all duration-500 delay-[600ms] ${
-                          playlistItem4.isInView ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 p-2.5 bg-card/80 rounded-md">
-                          <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center">
-                            <Music className="h-4 w-4 text-primary" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">Girlfriend</p>
-                            <p className="text-xs text-muted-foreground">Hemlocke Springs</p>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div 
-                        ref={playlistItem5.ref}
-                        className={`transition-all duration-500 delay-[800ms] ${
-                          playlistItem5.isInView ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3 p-2.5 bg-card/80 rounded-md">
-                          <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center">
-                            <Music className="h-4 w-4 text-primary" />
-                          </div>
-                          <div>
-                            <p className="text-sm font-medium text-foreground">Chaise Longue</p>
-                            <p className="text-xs text-muted-foreground">Wet Leg</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div className="mt-4">
-                        <div 
-                          ref={matchBadge.ref}
-                          className={`p-1.5 rounded-md text-center bg-[#1DB954]/30 border border-[#1DB954]/50 shadow-lg relative transition-all duration-500 delay-[1000ms] ${
-                            matchBadge.isInView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                          }`}
-                        >
-                          <p className="text-sm font-medium text-[#1DB954] relative z-10">
-                            <span className="mr-1">✨</span>
-                            15 songs matched!
-                            <span className="ml-1">✨</span>
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Stats */}
-                  <div className="grid grid-cols-2 gap-4">
-                    <div 
-                      ref={matchScore.ref}
-                      className={`bg-muted rounded-lg p-4 text-center shadow-lg flex flex-col justify-center transition-all duration-500 delay-[1200ms] ${
-                        matchScore.isInView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                      }`}
-                    >
-                      <p className="text-4xl font-bold text-primary leading-none mb-1">85%</p>
-                      <p className="text-xs text-muted-foreground">Match Score</p>
-                    </div>
-                    <div 
-                      ref={genreChart.ref}
-                      className={`bg-muted rounded-lg p-4 text-center shadow-lg transition-all duration-500 delay-[1400ms] ${
-                        genreChart.isInView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-                      }`}
-                    >
-                      <div className="h-[100px]">
-                        <GenreChart />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="hero" className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 lg:px-10 lg:pt-24 lg:pb-24">
+      <div className="animate-rise mx-auto max-w-3xl text-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm text-muted-foreground">
+          <span className="size-1.5 rounded-full bg-primary" />
+          Shared playlists for Spotify
+        </span>
+        <h1 className="mt-6 text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-7xl">
+          Stop skipping. <span className="text-primary">Start syncing.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+          SyncTunez compares your Spotify library with your friends&apos; and builds one playlist
+          from the songs you all already love.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button asChild size="lg" className="h-12 rounded-full px-6 text-base">
+            <Link href="/onboarding">
+              Import your first playlist
+              <ArrowRight className="size-4" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-6 text-base">
+            <a href="#how-it-works">How it works</a>
+          </Button>
         </div>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          {["Free first playlist", "Free or Premium Spotify", "No credit card"].map((item) => (
+            <li key={item} className="flex items-center gap-2">
+              <Check className="size-4 text-primary" aria-hidden />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Product: two libraries in, one synced playlist out */}
+      <div
+        className={cn(
+          "animate-rise mt-14 grid shadow-2xl shadow-black/[0.06] [animation-delay:150ms] lg:grid-cols-[1fr_1.15fr_1fr] dark:shadow-black/40",
+          cardClass
+        )}
+      >
+        <Library owner="Jack" initial="J" tracks={jack} avatarClass="bg-foreground text-background" />
+
+        <div className="relative rounded-2xl bg-primary/[0.04] p-6 lg:rounded-none lg:border-x lg:border-border">
+          <FlowArrow className="-left-4" />
+          <FlowArrow className="-right-4 rotate-180" />
+
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <ColumnLabel>Synced playlist</ColumnLabel>
+              <p className="mt-1.5 text-lg font-semibold tracking-tight">Jack + Talisha</p>
+              <p className="text-sm text-muted-foreground">Songs in both libraries</p>
+            </div>
+            <div className="text-right">
+              <p className="text-3xl font-semibold leading-none tracking-tight tabular-nums text-primary">
+                85%
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">taste match</p>
+            </div>
+          </div>
+
+          <ol className="mt-5 space-y-1">
+            {synced.map((t, i) => (
+              <li
+                key={t.title}
+                className="grid grid-cols-[1.25rem_1fr_auto] items-center gap-3 rounded-lg bg-card px-3 py-2 text-sm shadow-[0_0_0_1px_var(--border)]"
+              >
+                <span className="tabular-nums text-muted-foreground">{i + 1}</span>
+                <span className="min-w-0 truncate">
+                  <span className="font-medium">{t.title}</span>
+                  <span className="text-muted-foreground"> · {t.artist}</span>
+                </span>
+                <span className="tabular-nums text-muted-foreground">{t.duration}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-3 text-center text-xs text-muted-foreground">+ 10 more · 52 min total</p>
+        </div>
+
+        <Library owner="Talisha" initial="T" tracks={talisha} avatarClass="bg-primary text-primary-foreground" />
       </div>
     </section>
   );
-} 
+}
